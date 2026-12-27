@@ -4,6 +4,7 @@ import { useMotionPreference } from "../context/MotionContext";
 import { useTheme } from "../context/ThemeContext";
 import { siteConfig } from "../data/site";
 import CommandPalette from "./CommandPalette";
+import PalettePicker from "./PalettePicker";
 
 const SECTION_LINKS = [
   { id: "work", label: "Work" },
@@ -143,6 +144,10 @@ export default function Header() {
             <span>K</span>
           </button>
 
+          <div className="hidden sm:block">
+            <PalettePicker buttonClassName={`inline-flex ${iconBtn}`} />
+          </div>
+
           <button
             type="button"
             onClick={toggleTheme}
@@ -230,6 +235,7 @@ export default function Header() {
               <CommandIcon size={13} aria-hidden="true" />
               <span>Jump</span>
             </button>
+            <PalettePicker align="left" buttonClassName={`inline-flex flex-1 justify-center ${iconBtn}`} />
             <button type="button" onClick={toggleTheme} className={`inline-flex flex-1 justify-center ${iconBtn}`}>
               {theme === "dark" ? <Moon size={13} aria-hidden="true" /> : <Sun size={13} aria-hidden="true" />}
               <span>{theme === "dark" ? "Dark" : "Light"}</span>

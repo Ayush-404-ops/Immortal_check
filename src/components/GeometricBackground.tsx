@@ -1,3 +1,4 @@
+import { readRgbVar, usePalette } from "../lib/palette";
 import { useEffect, useRef } from "react";
 import { useMotionPreference } from "../context/MotionContext";
 import { useTheme } from "../context/ThemeContext";
@@ -189,6 +190,7 @@ export default function GeometricBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { reducedMotion } = useMotionPreference();
   const { theme } = useTheme();
+  const paletteId = usePalette();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -196,7 +198,15 @@ export default function GeometricBackground() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const palette = GEO_CONFIG.palettes[theme];
+    const basePalette = GEO_CONFIG.palettes[theme];
+    const shapeColors = [1, 2, 3, 4, 5].map((n, i) =>
+      readRgbVar(`--shape-${n}`, basePalette.colors[i])
+    );
+    const palette = {
+      ...basePalette,
+      colors: shapeColors,
+      primary: shapeColors[0],
+    };
     const pointer = { x: -9999, y: -9999, active: false };
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -508,7 +518,7 @@ export default function GeometricBackground() {
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [reducedMotion, theme]);
+  }, [reducedMotion, theme, paletteId]);
 
   return (
     <canvas

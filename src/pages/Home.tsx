@@ -159,7 +159,7 @@ export default function Home() {
               {["X", "O", "X", "", "X", "O", "O", "", "X"].map((m, i) => (
                 <span
                   key={i}
-                  className="grid h-8 w-8 place-items-center rounded-md border-2 border-cocoa bg-cream"
+                  className="grid h-8 w-8 place-items-center rounded-md border-2 border-[#2a1e15] bg-[#fffaf1] text-[#2a1e15]"
                 >
                   {m}
                 </span>

@@ -37,7 +37,7 @@ export default function CursorRevealHeading() {
         className="font-display font-extrabold tracking-tight text-6xl sm:text-8xl md:text-9xl leading-[0.95]"
         style={{
           backgroundImage:
-            "linear-gradient(100deg, #ff7a29, #ffd86b, #7fd6b0, #8ec5ff, #ff8fb1)",
+            "linear-gradient(100deg, var(--color-orange), var(--color-butter), var(--color-mint), var(--color-sky), var(--color-pink))",
           backgroundClip: "text",
           WebkitBackgroundClip: "text",
           color: "transparent",
